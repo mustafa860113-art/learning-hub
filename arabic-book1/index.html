@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新编阿拉伯语 · 1–5 册 | 交互式学习平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="light">
+  <div class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" class="icon-btn mobile-only" title="课程目录" aria-label="切换侧边栏">☰</button>
+        <div class="brand" id="homeBtn">
+          <div class="brand-emblem">ع</div>
+          <div class="brand-text">
+            <span class="brand-zh">新编阿拉伯语 · 1–5 册</span>
+            <span class="brand-ar" dir="rtl">اللُّغَةُ الْعَرَبِيَّةُ الْجَدِيدَةُ</span>
+          </div>
+        </div>
+        <div id="bookSwitcher" class="book-switcher" role="tablist" aria-label="切换分册"></div>
+      </div>
+
+      <div class="topbar-search">
+        <input id="globalSearch" type="search" placeholder="搜索课程、阿语词汇、中文释义或语法点..." autocomplete="off" />
+        <div id="searchResults" class="search-dropdown hidden"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="resumeStudyBtn" class="pill-btn hidden" title="回到上次学习位置或当前书签">📍 继续学习</button>
+        <button id="tashkeelToggle" class="pill-btn active" title="切换阿拉伯语标音符号（تَشْكِيل）显示，用于测试无标音阅读">
+          <span class="pill-dot"></span>标音：开
+        </button>
+        <button id="alphabetBtn" class="pill-btn" title="28字母与13发音符号速查表">字母与符号表</button>
+        <button id="vocabDeckBtn" class="pill-btn" title="全书词库闪卡复习">闪卡复习</button>
+        <div class="font-controls" title="调整阿拉伯语字号">
+          <button id="fontDec" class="icon-btn" aria-label="缩小字号">A-</button>
+          <button id="fontInc" class="icon-btn" aria-label="放大字号">A+</button>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="切换浅色 / 护眼 / 深色模式">☀</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- 左侧四阶段课程目录 -->
+      <aside id="sidebar" class="sidebar">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>学习进度</span>
+            <strong id="progressText">0 / 24 课</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-sub" id="progressSub"></div>
+        </div>
+
+        <div class="nav-filter-bar" id="navFilterBar" role="tablist" aria-label="按学习状态筛选">
+          <button class="nav-filter-btn active" data-nav-filter="all" type="button">全部</button>
+          <button class="nav-filter-btn" data-nav-filter="unread" type="button">未学</button>
+          <button class="nav-filter-btn" data-nav-filter="in-progress" type="button">学习中</button>
+          <button class="nav-filter-btn" data-nav-filter="done" type="button">已学</button>
+        </div>
+
+        <nav id="courseNav" class="course-nav" aria-label="课程列表"></nav>
+      </aside>
+
+      <!-- 主学习区 -->
+      <main id="mainContent" class="main-content">
+        <!-- 首页/课程视图由 app.js 动态渲染 -->
+      </main>
+    </div>
+  </div>
+
+  <!-- 28字母与13发音符号速查抽屉 -->
+  <div id="alphabetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="字母与发音符号速查">
+    <div class="modal-panel modal-large">
+      <div class="modal-header">
+        <div>
+          <h2>阿拉伯语 28 字母与 13 发音符号速查</h2>
+          <p class="modal-sub">点击任意字母可听标准读音并查看四位连写形态与发音部位</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="alphabetModal">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-ref-tab="letters">28 字母四位写法与发音</button>
+        <button class="tab-btn" data-ref-tab="signs">13 发音符号（حركات النطق）</button>
+        <button class="tab-btn" data-ref-tab="sunmoon">太阳字母与太阴字母</button>
+      </div>
+      <div id="refBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 闪卡复习弹窗 -->
+  <div id="flashcardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="词汇闪卡复习">
+    <div class="modal-panel modal-medium">
+      <div class="modal-header">
+        <div>
+          <h2 id="flashcardTitle">词汇闪卡复习</h2>
+          <p class="modal-sub" id="flashcardSub">点击卡片翻转查看释义，支持键盘左右键切换、空格翻转</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="flashcardModal">✕</button>
+      </div>
+      <div class="modal-body flashcard-stage">
+        <div class="flashcard-toolbar">
+          <select id="flashcardScope" class="select-input"></select>
+          <button id="shuffleCardsBtn" class="pill-btn">随机打乱</button>
+          <span id="cardCounter" class="card-counter">0 / 0</span>
+        </div>
+        <div id="flashcardCard" class="flashcard" tabindex="0">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <div class="card-badge" id="cardLessonBadge"></div>
+              <div class="card-ar" id="cardAr" dir="rtl"></div>
+              <div class="card-form" id="cardForm" dir="rtl"></div>
+              <button id="cardSpeakBtn" class="speak-btn" type="button" title="朗读此词">🔊 朗读</button>
+              <div class="card-hint">点击卡片或按空格键查看释义</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="card-badge">中文释义</div>
+              <div class="card-zh" id="cardZh"></div>
+              <div class="card-ar-small" id="cardArBack" dir="rtl"></div>
+              <div class="card-hint">再次点击返回正面</div>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button id="prevCardBtn" class="pill-btn">← 上一张</button>
+          <button id="flipCardBtn" class="pill-btn primary">翻转卡片</button>
+          <button id="nextCardBtn" class="pill-btn">下一张 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data/course_data.js"></script>
+  <script src="./data/exercise_answers.js"></script>
+  <script src="./data/audio_map.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新概念英语 · 沉浸学习台</title>
+<meta name="description" content="《新概念英语》1-4册完整学习应用：课文跟读、生词记忆、间隔重复、听说练习。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <button class="tbtn menu-btn" id="menuBtn" aria-label="课程目录" title="课程目录">☰</button>
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <h1>新概念英语 · 沉浸学习台</h1>
+        <p>Books 1–4 · 276 课 · 3208 生词 · 听说+记忆闭环</p>
+      </div>
+    </div>
+
+    <div class="top-search">
+      <span class="ico">🔍</span>
+      <input id="q" type="search" placeholder="搜索课文标题 / 单词 / 中文释义　(Ctrl+K)" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="top-actions">
+      <button class="tbtn accent" id="reviewBtn">🧠 今日复习</button>
+      <button class="tbtn" id="progBtn">🏆 成长</button>
+      <button class="tbtn" id="setBtn">⚙️</button>
+      <button class="tbtn" id="themeBtn">☀️</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div class="search-panel" id="searchPanel"></div>
+<div class="modal-bg" id="settingsModal"></div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>window.NCE_DATA=[];</script>
+<script src="assets/data/book1.js"></script>
+<script src="assets/data/book2.js"></script>
+<script src="assets/data/book3.js"></script>
+<script src="assets/data/book4.js"></script>
+<script src="assets/data/index.js"></script>
+<script src="assets/buddy.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

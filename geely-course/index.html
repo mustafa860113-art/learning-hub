@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>吉利控股集团介绍 · 阿语/英语讲述训练营</title>
+<link rel="stylesheet" href="./assets/fonts/fonts.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuBtn" class="icon-btn mobile-only" aria-label="课程目录">☰</button>
+      <div class="brand" id="brandBtn">
+        <div class="brand-mark">G</div>
+        <div class="brand-text">
+          <span class="brand-zh">吉利控股集团介绍</span>
+          <span class="brand-sub">阿语 / 英语讲述训练营</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 语言板块切换 -->
+    <div class="seg" id="sectionSwitch" role="tablist" aria-label="学习语言">
+      <button class="seg-btn" data-section="ar" role="tab">
+        <span class="seg-ar" dir="rtl">الْعَرَبِيَّةُ</span><span class="seg-zh">阿拉伯语</span>
+      </button>
+      <button class="seg-btn" data-section="en" role="tab">
+        <span class="seg-en">English</span><span class="seg-zh">英语</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="搜索单元、句子、生词…" autocomplete="off" />
+        <div id="searchDrop" class="search-drop hidden"></div>
+      </div>
+      <button id="uiLangBtn" class="pill" title="切换界面语言">界面：中文</button>
+      <button id="tashkeelBtn" class="pill ar-only" title="标音符号开关">标音：开</button>
+      <div class="fontctl" title="字号">
+        <button id="fontDec" class="icon-btn">A-</button>
+        <button id="fontInc" class="icon-btn">A+</button>
+      </div>
+      <button id="themeBtn" class="icon-btn" title="主题">◐</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- 侧边栏：进度 + 单元目录 -->
+    <aside id="sidebar" class="sidebar">
+      <div class="progress-card">
+        <div class="progress-top">
+          <div class="ring" id="progressRing"><span id="progressPct">0%</span></div>
+          <div class="progress-meta">
+            <div class="pm-row"><b id="masteredCount">0</b> / 31 单元已掌握</div>
+            <div class="pm-row muted"><span id="dueCount">0</span> 项待复习 · 连续 <span id="streak">0</span> 天</div>
+          </div>
+        </div>
+        <button id="startReviewBtn" class="btn primary block">开始今日复习</button>
+      </div>
+      <nav id="unitNav" class="unit-nav" aria-label="单元列表"></nav>
+    </aside>
+
+    <!-- 主区 -->
+    <main id="main" class="main"></main>
+  </div>
+</div>
+
+<!-- 闪卡弹窗 -->
+<div id="cardModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <h3 id="cardTitle">闪卡复习</h3>
+        <p class="muted" id="cardSub">点击卡片翻转 · 空格翻转 · ← → 切换</p>
+      </div>
+      <button class="icon-btn" data-close="cardModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="card-counter"><span id="cardPos">0 / 0</span></div>
+      <div id="flashcard" class="flashcard" tabindex="0">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag" id="fcTag"></div>
+            <div class="fc-main" id="fcFront"></div>
+            <div class="fc-sub" id="fcFrontSub"></div>
+            <button id="fcSpeak" class="btn ghost sm" type="button">🔊 朗读</button>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">释义</div>
+            <div class="fc-main" id="fcBack"></div>
+            <div class="fc-sub" id="fcBackSub"></div>
+          </div>
+        </div>
+      </div>
+      <div class="rate-row" id="rateRow">
+        <button class="btn rate r1" data-rate="1"><b>重来</b><i id="r1t"></i></button>
+        <button class="btn rate r2" data-rate="2"><b>困难</b><i id="r2t"></i></button>
+        <button class="btn rate r3" data-rate="3"><b>良好</b><i id="r3t"></i></button>
+        <button class="btn rate r4" data-rate="4"><b>简单</b><i id="r4t"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 添加生词弹窗 -->
+<div id="vocabModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><h3>添加生词</h3><p class="muted">可从单元内容中点「+生词」快速添加，也可手动录入</p></div>
+      <button class="icon-btn" data-close="vocabModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <label>学习语言词形<textarea id="vfWord" rows="2" placeholder="阿拉伯语或英语词形"></textarea></label>
+        <label>中文释义<textarea id="vfZh" rows="2" placeholder="中文释义"></textarea></label>
+        <label>对照（另一种语言，可选）<textarea id="vfAlt" rows="2" placeholder="例如英语对照或阿拉伯语对照"></textarea></label>
+        <label>词性 / 备注<textarea id="vfNote" rows="2" placeholder="名词、动词、词组，或记忆钩子"></textarea></label>
+        <label>所属单元<select id="vfUnit"></select></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-close="vocabModal">取消</button>
+        <button id="vfSave" class="btn primary">保存到生词本</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 提示条 -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="./data/core.js"></script>
+<script src="./data/u01_08.js"></script>
+<script src="./data/u09_16.js"></script>
+<script src="./data/u17_24.js"></script>
+<script src="./data/u25_31.js"></script>
+<script src="./data/notes_01_10.js"></script>
+<script src="./data/notes_11_20.js"></script>
+<script src="./data/notes_21_31.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

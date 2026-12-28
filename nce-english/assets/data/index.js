@@ -1,0 +1,1 @@
+window.NCE_BOOK_META={"1": {"title": "新概念英语 第一册", "subtitle": "入门 · 语音与基础语法", "color": "#f0a35e"}, "2": {"title": "新概念英语 第二册", "subtitle": "进阶 · 日常表达与结构", "color": "#5ec8b0"}, "3": {"title": "新概念英语 第三册", "subtitle": "熟练 · 叙事与写作", "color": "#8aa6f0"}, "4": {"title": "新概念英语 第四册", "subtitle": "精通 · 知识与思辨", "color": "#c98ae0"}};
